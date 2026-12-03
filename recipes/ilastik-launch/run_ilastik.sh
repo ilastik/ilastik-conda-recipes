@@ -61,5 +61,8 @@ export FONTCONFIG_FILE="${PREFIX}/etc/fonts/fonts.conf"
 export ILASTIK_LICENSE_3RD_PARTY_PATH="${PREFIX}/THIRDPARTY_LICENSES.txt"
 export ILASTIK_LICENSE_PATH="${PREFIX}/LICENSE.txt"
 
+# updated link to bioimage.io id-map
+export BIOIMAGEIO_ID_MAP="${BIOIMAGEIO_ID_MAP:-https://livingobjects.ebi.ac.uk/public-datasets/bioimage.io/id_map.json}"
+
 # Launch the ilastik entry script, and pass along any commmand line args.
 "${PREFIX}/bin/python" "${PREFIX}/bin/ilastik" "$@"
