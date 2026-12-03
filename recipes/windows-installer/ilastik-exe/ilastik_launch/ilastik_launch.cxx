@@ -41,17 +41,17 @@ int main(int argc, char **argv)
     GetModuleFileName(NULL, buffer, sizeof(buffer));
 
     // full name of this executable
-    std::string this_exe(buffer);
+    const std::string this_exe(buffer);
     // we got something like 'ilastik_root\ilastik.exe' and extract the 'ilastik_root' part
-    std::string prefix = this_exe.substr(0, this_exe.rfind("\\"));
+    const std::string prefix = this_exe.substr(0, this_exe.rfind("\\"));
     // create the paths to python and ilastik
-    std::string script_name    = prefix + "\\Scripts\\ilastik-script.py";
-    std::string python_home    = prefix;
-    std::string python_exe     = prefix + "\\python.exe";
-    std::string qt_plugin_path = prefix + "\\Library\\plugins";
-    std::string extra_dll_path = prefix + "\\Library\\bin";
-    std::string third_p_license_path = prefix + "\\THIRDPARTY_LICENSES.txt";
-    std::string license_path = prefix + "\\LICENSE.txt";
+    const std::string script_name    = prefix + "\\Scripts\\ilastik-script.py";
+    const std::string python_home    = prefix;
+    const std::string python_exe     = prefix + "\\python.exe";
+    const std::string qt_plugin_path = prefix + "\\Library\\plugins";
+    const std::string extra_dll_path = prefix + "\\Library\\bin";
+    const std::string third_p_license_path = prefix + "\\THIRDPARTY_LICENSES.txt";
+    const std::string license_path = prefix + "\\LICENSE.txt";
     const std::string bioimage_io_id_map = "https://livingobjects.ebi.ac.uk/public-datasets/bioimage.io/id_map.json";
 
     std::vector<std::string> args;
