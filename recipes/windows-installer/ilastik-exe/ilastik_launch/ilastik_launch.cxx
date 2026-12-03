@@ -52,6 +52,7 @@ int main(int argc, char **argv)
     std::string extra_dll_path = prefix + "\\Library\\bin";
     std::string third_p_license_path = prefix + "\\THIRDPARTY_LICENSES.txt";
     std::string license_path = prefix + "\\LICENSE.txt";
+    const std::string bioimage_io_id_map = "https://livingobjects.ebi.ac.uk/public-datasets/bioimage.io/id_map.json";
 
     std::vector<std::string> args;
     args.push_back("\"" + python_exe + "\"");
@@ -79,6 +80,14 @@ int main(int argc, char **argv)
     SetEnvironmentVariable("QT_PLUGIN_PATH", qt_plugin_path.c_str());
     SetEnvironmentVariable("ILASTIK_LICENSE_3RD_PARTY_PATH", third_p_license_path.c_str());
     SetEnvironmentVariable("ILASTIK_LICENSE_PATH", license_path.c_str());
+
+
+    const char* bioimage_id_varname = "BIOIMAGEIO_ID_MAP";
+
+    if (GetEnvironmentVariableA(bioimage_id_varname, nullptr, 0) == 0 &&
+        GetLastError() == ERROR_ENVVAR_NOT_FOUND) {
+        SetEnvironmentVariableA(bioimage_id_varname, bioimage_io_id_map.c_str());
+    }
 
     if(_spawnv(P_WAIT, python_exe.c_str(), &cargs[0]))
         printWinError("ilastik error: \n");
